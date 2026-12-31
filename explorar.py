@@ -1,3 +1,5 @@
+from urllib.parse import urljoin
+
 import requests
 from bs4 import BeautifulSoup
 
@@ -16,9 +18,13 @@ def main():
     datos = {}
 
     for i, form in enumerate(formularios, start=1):
-        accion = form.get("action", "(sin action)")
+        accion = form.get("action", "")
         print(f"\nFormulario #{i}")
         print("  action:", accion)
+
+        # Convierte la ruta relativa del action en una URL completa
+        url_envio = urljoin(r.url, accion)
+        print("  URL de envío:", url_envio)
 
         inputs = form.find_all("input")
         for inp in inputs:
